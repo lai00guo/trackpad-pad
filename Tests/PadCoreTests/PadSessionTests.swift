@@ -84,6 +84,8 @@ private func volumeActive() -> PadSession {
 @Test(arguments: [
     (0.05, 0.10, 0.12, 0.11, Slider.video), (0.05, 0.05, 0.06, 0.12, .brightness),
     (0.95, 0.10, 0.88, 0.11, .video), (0.95, 0.05, 0.94, 0.12, .volume),
+    (0.05, 0.90, 0.12, 0.89, .history), (0.05, 0.95, 0.06, 0.88, .brightness),
+    (0.95, 0.90, 0.88, 0.89, .history), (0.95, 0.95, 0.94, 0.88, .volume),
 ])
 func rule2_firstDirectionDecidesInCorners(x0: Double, y0: Double, x1: Double, y1: Double, expected: Slider) {
     var s = armed()
@@ -135,4 +137,21 @@ func rule2_firstDirectionDecidesInCorners(x0: Double, y0: Double, x1: Double, y1
     #expect(s.commandUp() == .ended(.volume))
     #expect(s.activeSlider == nil)
     #expect(s.touch(count: 1, at: p(0.95, 0.90)) == nil)
+}
+
+@Test func topEdgeMovesThroughHistoryAndLeftIsNegative() {
+    var s = armed()
+    #expect(s.touch(count: 1, at: p(0.50, 0.95)) == .landed(.top))
+    #expect(s.touch(count: 1, at: p(0.45, 0.95)) == .began(.history))
+    guard case .moved(.history, let d)? = s.touch(count: 1, at: p(0.35, 0.90)) else {
+        Issue.record("expected moved"); return
+    }
+    #expect(abs(d + 0.10) < 1e-9)
+    #expect(s.touch(count: 0, at: p(0, 0)) == .ended(.history))
+}
+
+@Test func verticalMovementOnTopEdgeDoesNotActivate() {
+    var s = armed()
+    _ = s.touch(count: 1, at: p(0.50, 0.95))
+    #expect(s.touch(count: 1, at: p(0.50, 0.60)) == nil)
 }

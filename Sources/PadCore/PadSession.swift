@@ -1,4 +1,4 @@
-public enum Slider: Equatable { case volume, brightness, video }
+public enum Slider: Equatable { case volume, brightness, video, history }
 
 /// Buttons on the bottom edge, pressed with a short tap.
 public enum MediaButton: Equatable { case previous, playPause, next }
@@ -85,7 +85,10 @@ public struct PadSession {
 
         case .sliding(let slider, let last):
             finger = .sliding(slider, last: p)
-            return .moved(slider, slider == .video ? p.x - last.x : p.y - last.y)
+            switch slider {
+            case .video, .history: return .moved(slider, p.x - last.x)
+            case .volume, .brightness: return .moved(slider, p.y - last.y)
+            }
         }
     }
 
@@ -106,7 +109,7 @@ public struct PadSession {
         switch zone {
         case .bottom, .bottomLeft, .bottomRight:
             return x < 1.0 / 3 ? .previous : x > 2.0 / 3 ? .next : .playPause
-        case .left, .right, .center: return nil
+        case .left, .right, .top, .topLeft, .topRight, .center: return nil
         }
     }
 
@@ -118,10 +121,11 @@ public struct PadSession {
         case .left: return vertical ? .brightness : nil
         case .right: return vertical ? .volume : nil
         case .bottom: return horizontal ? .video : nil
-        case .bottomLeft, .bottomRight:
+        case .top: return horizontal ? .history : nil
+        case .bottomLeft, .bottomRight, .topLeft, .topRight:
             guard horizontal || vertical else { return nil }
-            if abs(dx) > abs(dy) { return .video }
-            return zone == .bottomLeft ? .brightness : .volume
+            if abs(dx) > abs(dy) { return zone == .bottomLeft || zone == .bottomRight ? .video : .history }
+            return zone == .bottomLeft || zone == .topLeft ? .brightness : .volume
         case .center: return nil
         }
     }

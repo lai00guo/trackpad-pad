@@ -2,10 +2,12 @@
 
 # Trackpad Pad
 
-Hold the **right ⌘** key and the edges of your Mac's trackpad become three sliders. Let go and the trackpad is back to normal.
+Hold the **right ⌘** key and the edges of your Mac's trackpad become sliders. Let go and the trackpad is back to normal.
 
 ```
 ┌────────────────────────────────┐
+│       slide: undo, redo        │
+│                                │
 │   brightness          volume   │
 │    up / down         up / down │
 │                                │
@@ -16,12 +18,15 @@ Hold the **right ⌘** key and the edges of your Mac's trackpad become three sli
 └────────────────────────────────┘
 ```
 
+- **Top edge, left and right:** undo and redo, step by step, in the app you're using
 - **Right edge, up and down:** volume
 - **Left edge, up and down:** brightness of the Mac's own display
 - **Bottom edge, left and right:** back and forward in the video
 - **Bottom edge, quick tap:** previous track on the left, play/pause in the middle, next track on the right
 
 Use one finger. Press ⌘ first, then put your finger down.
+
+The top edge sends ⌘Z and ⌘⇧Z, so it works in apps that use those shortcuts. As with any undo, if you change something after going back, you usually can't go forward again.
 
 ## Before you install it
 

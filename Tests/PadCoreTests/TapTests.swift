@@ -34,6 +34,7 @@ func tapOnBottomEdgePressesTheButtonUnderTheFinger(x: Double, expected: MediaBut
     #expect(tap(&s, at: p(0.05, 0.5)) == nil)
     #expect(tap(&s, at: p(0.95, 0.5)) == nil)
     #expect(tap(&s, at: p(0.5, 0.5)) == nil)
+    #expect(tap(&s, at: p(0.5, 0.95)) == nil)
 }
 
 @Test func restingFingerIsNotATap() {
