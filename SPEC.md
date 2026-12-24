@@ -17,6 +17,7 @@ Don't claim that any of the Mac part works until it has been tried on the Mac.
 
 ```
 ┌─────────────────────────────┐
+│   ⏮    ──   ⏯   ──    ⏭    │
 │ ☀                         🔊 │
 │ up/down    normal    up/down │
 │ ☀                         🔊 │
@@ -27,7 +28,7 @@ Don't claim that any of the Mac part works until it has been tried on the Mac.
 - **Right edge, up/down:** volume.
 - **Left edge, up/down:** brightness of the built-in display.
 - **Bottom edge, right/left:** forward and back in the video.
-- **Bottom edge, short tap:** left third = previous track, middle = play/pause, right third = next track.
+- **Top edge, short tap:** left third = previous track, middle = play/pause, right third = next track.
 - **Center, and gestures with two or more fingers:** normal macOS behavior.
 - The sliders are **relative**: they start from the current value, with no jump when the finger lands.
 - While a slider is in use the pointer stays still and clicks don't go through.
@@ -88,6 +89,7 @@ Starting values, to be kept as constants in a single place and tuned by hand:
 | Left strip | `x < 0.12` |
 | Right strip | `x > 0.88` |
 | Bottom strip | `y < 0.15` |
+| Top strip | `y > 0.85` |
 | Minimum movement to activate a slider | `0.02` |
 | Volume and brightness | full height = 100% |
 | Video | full width = 120 seconds |
@@ -102,7 +104,7 @@ Rules:
 5. If another key is pressed while the right ⌘ is held (⌘C, for example), the app stays inactive until ⌘ is released.
 6. When ⌘ is released everything goes back to normal at once, even with the finger still down.
 7. Values stay between 0 and 1; the video stays between 0 and its duration.
-8. A finger that lands on the bottom edge and lifts within 0.3 seconds without moving is a tap. A second finger, another key or releasing ⌘ cancels it.
+8. A finger that lands on the top edge and lifts within 0.3 seconds without moving is a tap. In the top corners, sliding vertically still changes brightness or volume. A second finger, another key or releasing ⌘ cancels it.
 9. After a finger lands on an edge, clicks are blocked until ⌘ is released or the trackpad is used normally.
 
 Write a test for each of these rules. They run on the server with `swift test`.

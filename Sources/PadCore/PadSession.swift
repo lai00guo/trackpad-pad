@@ -1,6 +1,6 @@
 public enum Slider: Equatable { case volume, brightness, video }
 
-/// Buttons on the bottom edge, pressed with a short tap.
+/// Buttons on the top edge, pressed with a short tap.
 public enum MediaButton: Equatable { case previous, playPause, next }
 
 public enum PadEvent: Equatable {
@@ -104,9 +104,9 @@ public struct PadSession {
 
     private static func button(for zone: Zone, x: Double) -> MediaButton? {
         switch zone {
-        case .bottom, .bottomLeft, .bottomRight:
+        case .top, .topLeft, .topRight:
             return x < 1.0 / 3 ? .previous : x > 2.0 / 3 ? .next : .playPause
-        case .left, .right, .center: return nil
+        case .left, .right, .bottom, .bottomLeft, .bottomRight, .center: return nil
         }
     }
 
@@ -115,14 +115,14 @@ public struct PadSession {
         let horizontal = abs(dx) >= Tuning.activationDistance
         let vertical = abs(dy) >= Tuning.activationDistance
         switch zone {
-        case .left: return vertical ? .brightness : nil
-        case .right: return vertical ? .volume : nil
+        case .left, .topLeft: return vertical ? .brightness : nil
+        case .right, .topRight: return vertical ? .volume : nil
         case .bottom: return horizontal ? .video : nil
         case .bottomLeft, .bottomRight:
             guard horizontal || vertical else { return nil }
             if abs(dx) > abs(dy) { return .video }
             return zone == .bottomLeft ? .brightness : .volume
-        case .center: return nil
+        case .top, .center: return nil
         }
     }
 }
