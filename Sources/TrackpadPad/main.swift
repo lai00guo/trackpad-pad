@@ -8,9 +8,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let brightness = Brightness()
     private let keys = KeyAndPointer()
     private lazy var video = VideoSeek { [hud] in hud.show(symbol: "play.rectangle.fill", text: $0) }
-    private lazy var touches = TouchReader { [weak self] count, point in
+    private lazy var touches = TouchReader { [weak self] count, point, time in
         guard let self else { return }
-        self.handle(self.session.touch(count: count, at: point))
+        self.handle(self.session.touch(count: count, at: point, time: time))
     }
 
     /// Current volume or brightness during the gesture; nil if not adjustable.
@@ -33,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         keys.onCommandUp = { [weak self] in self.map { $0.handle($0.session.commandUp()) } }
         keys.onOtherKey = { [weak self] in self.map { $0.handle($0.session.otherKeyDown()) } }
         keys.isSliding = { [weak self] in self?.session.activeSlider != nil }
+        keys.blocksClicks = { [weak self] in self?.session.blocksClicks ?? false }
 
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(didWake), name: NSWorkspace.didWakeNotification, object: nil)
@@ -93,6 +94,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             showLevel(slider)
         case .ended(.video):
             video.end()
+        case .tapped(let button):
+            if button == .playPause {
+                MediaKey.pressPlayPause()
+                hud.show(symbol: "playpause.fill", text: "Play / Pause")
+            } else {
+                video.skip(forward: button == .forward)
+            }
+            NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
         case .landed, .ended, nil:
             break
         }

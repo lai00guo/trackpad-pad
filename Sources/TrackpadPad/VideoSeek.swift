@@ -21,6 +21,7 @@ final class VideoSeek {
     private var sending = false
     private var moved = false
     private var finished = false
+    private var lastEnd = Date.distantPast
     /// Becomes false if a seek had no effect: from then on the arrow keys are used.
     private var positionWorks = true
 
@@ -28,6 +29,18 @@ final class VideoSeek {
 
     /// Finger down: reads the position right away, so it's ready when the slider starts.
     func prepare() {
+        // Quick taps in a row add up instead of starting over from a position that may be out of date.
+        if moved, Date().timeIntervalSince(lastEnd) < 2 {
+            switch mode {
+            case .loading: return
+            case .position:
+                gesture += 1
+                moved = false
+                finished = false
+                return
+            case .arrows: break
+            }
+        }
         gesture += 1
         arrowSteps = StepCounter()
         moved = false
@@ -56,8 +69,14 @@ final class VideoSeek {
         }
     }
 
+    func skip(forward: Bool) {
+        move(by: (forward ? 1 : -1) * Tuning.skipSeconds / Tuning.videoSecondsPerWidth)
+        end()
+    }
+
     func end() {
         finished = true
+        lastEnd = Date()
         if case .position(let target, _) = mode, moved { sendFinal(target) }
     }
 

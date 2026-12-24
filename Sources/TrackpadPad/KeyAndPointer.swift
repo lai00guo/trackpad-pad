@@ -1,12 +1,13 @@
 import CoreGraphics
 import Foundation
 
-/// Listens for the right ⌘ and other keys; blocks pointer and clicks while `isSliding` is true.
+/// Listens for the right ⌘ and other keys; holds the pointer and blocks clicks when asked.
 final class KeyAndPointer {
     var onCommandDown: () -> Void = {}
     var onCommandUp: () -> Void = {}
     var onOtherKey: () -> Void = {}
     var isSliding: () -> Bool = { false }
+    var blocksClicks: () -> Bool = { false }
 
     private static let rightCommandKey: Int64 = 54
     /// NX_DEVICERCMDKEYMASK: tells the right ⌘ apart even if the left one is held.
@@ -72,7 +73,7 @@ final class KeyAndPointer {
             return true
 
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
-            guard isSliding() else { return true }
+            guard blocksClicks() else { return true }
             droppedButtons.insert(event.getIntegerValueField(.mouseEventButtonNumber))
             return false
 

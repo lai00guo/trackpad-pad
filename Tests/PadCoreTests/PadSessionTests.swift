@@ -3,6 +3,11 @@ import PadCore
 
 private func p(_ x: Double, _ y: Double) -> Point { Point(x: x, y: y) }
 
+private extension PadSession {
+    /// For tests where time doesn't matter.
+    mutating func touch(count: Int, at p: Point) -> PadEvent? { touch(count: count, at: p, time: 0) }
+}
+
 private func armed() -> PadSession {
     var s = PadSession()
     s.commandDown()

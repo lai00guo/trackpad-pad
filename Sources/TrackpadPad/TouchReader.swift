@@ -4,16 +4,16 @@ import PadCore
 private typealias FrameCallback = @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?, Int32, Double, Int32) -> Int32
 
 /// The C callback can't capture context, so it goes through here. Main thread only.
-private var onTouch: ((Int, Point) -> Void)?
+private var onTouch: ((Int, Point, Double) -> Void)?
 
-private let frameCallback: FrameCallback = { _, data, count, _, _ in
+private let frameCallback: FrameCallback = { _, data, count, time, _ in
     var point = Point(x: 0, y: 0)
     if count > 0, let data {
         // First finger only: the size of each element isn't verified.
         point.x = Double(data.load(fromByteOffset: 32, as: Float.self))
         point.y = Double(data.load(fromByteOffset: 36, as: Float.self))
     }
-    DispatchQueue.main.async { onTouch?(Int(count), point) }
+    DispatchQueue.main.async { onTouch?(Int(count), point, time) }
     return 0
 }
 
@@ -27,7 +27,7 @@ final class TouchReader {
     private let framework = PrivateFramework("MultitouchSupport")
     private var device: UnsafeMutableRawPointer?
 
-    init(handler: @escaping (Int, Point) -> Void) {
+    init(handler: @escaping (Int, Point, Double) -> Void) {
         onTouch = handler
     }
 

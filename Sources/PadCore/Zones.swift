@@ -6,6 +6,8 @@ public enum Tuning {
     public static let activationDistance = 0.02
     public static let videoSecondsPerWidth = 120.0
     public static let step = 0.05
+    public static let tapDuration = 0.3
+    public static let skipSeconds = 10.0
 }
 
 public struct Point: Equatable {
