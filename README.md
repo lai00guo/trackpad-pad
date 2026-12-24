@@ -5,12 +5,15 @@
 Hold the **right ⌘** key and the edges of your Mac's trackpad become three sliders. Let go and the trackpad is back to normal.
 
 ```
-┌─────────────────────────────┐
-│ ☀                         🔊 │
-│ up/down    normal    up/down │
-│ ☀                         🔊 │
-│       ◀◀  ── video ──  ▶▶    │
-└─────────────────────────────┘
+┌────────────────────────────────┐
+│   brightness          volume   │
+│    up / down         up / down │
+│                                │
+│             normal             │
+│                                │
+│    slide: move in the video    │
+│   tap: previous, play, next    │
+└────────────────────────────────┘
 ```
 
 - **Right edge, up and down:** volume

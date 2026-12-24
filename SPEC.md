@@ -16,12 +16,15 @@ Don't claim that any of the Mac part works until it has been tried on the Mac.
 ## 1. What it must do
 
 ```
-┌─────────────────────────────┐
-│ ☀                         🔊 │
-│ up/down    normal    up/down │
-│ ☀                         🔊 │
-│       ◀◀  ── video ──  ▶▶    │
-└─────────────────────────────┘
+┌────────────────────────────────┐
+│   brightness          volume   │
+│    up / down         up / down │
+│                                │
+│             normal             │
+│                                │
+│    slide: move in the video    │
+│   tap: previous, play, next    │
+└────────────────────────────────┘
 ```
 
 - **Right edge, up/down:** volume.
