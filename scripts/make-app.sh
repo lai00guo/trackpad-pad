@@ -7,14 +7,16 @@ cd "$(dirname "$0")/.."
 swift build -c release --product TrackpadPad
 
 APP=TrackpadPad.app
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/TrackpadPad" "$APP/Contents/MacOS/"
+cp assets/AppIcon.icns "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key><string>TrackpadPad</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundleIdentifier</key><string>local.trackpadpad</string>
     <key>CFBundleName</key><string>TrackpadPad</string>
     <key>CFBundlePackageType</key><string>APPL</string>

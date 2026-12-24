@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="128" alt="Trackpad Pad logo: a trackpad whose three sliders make a smiling face">
+
 # Trackpad Pad
 
 Hold the **right ⌘** key and the edges of your Mac's trackpad become three sliders. Let go and the trackpad is back to normal.
