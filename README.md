@@ -6,7 +6,6 @@ Hold the **right ⌘** key and the edges of your Mac's trackpad become three sli
 
 ```
 ┌─────────────────────────────┐
-│   ⏮    ──   ⏯   ──    ⏭    │
 │ ☀                         🔊 │
 │ up/down    normal    up/down │
 │ ☀                         🔊 │
@@ -17,7 +16,7 @@ Hold the **right ⌘** key and the edges of your Mac's trackpad become three sli
 - **Right edge, up and down:** volume
 - **Left edge, up and down:** brightness of the Mac's own display
 - **Bottom edge, left and right:** back and forward in the video
-- **Top edge, quick tap:** previous track on the left, play/pause in the middle, next track on the right
+- **Bottom edge, quick tap:** previous track on the left, play/pause in the middle, next track on the right
 
 Use one finger. Press ⌘ first, then put your finger down.
 
