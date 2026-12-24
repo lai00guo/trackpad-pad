@@ -16,7 +16,7 @@ private func tap(_ s: inout PadSession, at point: Point, duration: Double = 0.1)
 }
 
 @Test(arguments: [
-    (0.05, MediaButton.back), (0.20, .back), (0.50, .playPause), (0.80, .forward), (0.95, .forward),
+    (0.05, MediaButton.previous), (0.20, .previous), (0.50, .playPause), (0.80, .next), (0.95, .next),
 ])
 func tapOnBottomEdgePressesTheButtonUnderTheFinger(x: Double, expected: MediaButton) {
     var s = armed()
@@ -25,8 +25,8 @@ func tapOnBottomEdgePressesTheButtonUnderTheFinger(x: Double, expected: MediaBut
 
 @Test func tapWorksSeveralTimesInARow() {
     var s = armed()
-    #expect(tap(&s, at: p(0.8, 0.05)) == .tapped(.forward))
-    #expect(tap(&s, at: p(0.8, 0.05)) == .tapped(.forward))
+    #expect(tap(&s, at: p(0.8, 0.05)) == .tapped(.next))
+    #expect(tap(&s, at: p(0.8, 0.05)) == .tapped(.next))
 }
 
 @Test func tapElsewhereDoesNothing() {

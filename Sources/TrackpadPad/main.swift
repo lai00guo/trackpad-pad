@@ -95,11 +95,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         case .ended(.video):
             video.end()
         case .tapped(let button):
-            if button == .playPause {
-                MediaKey.pressPlayPause()
-                hud.show(symbol: "playpause.fill", text: "Play / Pause")
-            } else {
-                video.skip(forward: button == .forward)
+            MediaKey.press(button)
+            switch button {
+            case .previous: hud.show(symbol: "backward.end.fill", text: "Previous")
+            case .playPause: hud.show(symbol: "playpause.fill", text: "Play / Pause")
+            case .next: hud.show(symbol: "forward.end.fill", text: "Next")
             }
             NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
         case .landed, .ended, nil:

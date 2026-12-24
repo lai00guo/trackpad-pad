@@ -1,7 +1,7 @@
 public enum Slider: Equatable { case volume, brightness, video }
 
 /// Buttons on the bottom edge, pressed with a short tap.
-public enum MediaButton: Equatable { case back, playPause, forward }
+public enum MediaButton: Equatable { case previous, playPause, next }
 
 public enum PadEvent: Equatable {
     /// A finger landed on an edge; the slider hasn't started yet.
@@ -105,7 +105,7 @@ public struct PadSession {
     private static func button(for zone: Zone, x: Double) -> MediaButton? {
         switch zone {
         case .bottom, .bottomLeft, .bottomRight:
-            return x < 1.0 / 3 ? .back : x > 2.0 / 3 ? .forward : .playPause
+            return x < 1.0 / 3 ? .previous : x > 2.0 / 3 ? .next : .playPause
         case .left, .right, .center: return nil
         }
     }
