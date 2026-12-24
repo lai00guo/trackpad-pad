@@ -2,10 +2,10 @@ import CoreGraphics
 import Foundation
 import PadCore
 
-/// Valore scritto negli eventi generati dall'app, per riconoscerli nel tap.
+/// Written into the events the app generates, so the tap can recognize them.
 let ownEventMark: Int64 = 0x5061_6421
 
-/// Sposta il video: posizione reale se possibile, altrimenti frecce ← →.
+/// Moves the video: real position if possible, otherwise the ← → keys.
 final class VideoSeek {
     private enum Mode {
         case loading(pending: Double)
@@ -21,12 +21,12 @@ final class VideoSeek {
     private var sending = false
     private var moved = false
     private var finished = false
-    /// Diventa false se uno spostamento non ha avuto effetto: da lì in poi si usano le frecce.
+    /// Becomes false if a seek had no effect: from then on the arrow keys are used.
     private var positionWorks = true
 
     init(show: @escaping (String) -> Void) { self.show = show }
 
-    /// Dito appoggiato: legge subito la posizione, così è pronta quando parte il cursore.
+    /// Finger down: reads the position right away, so it's ready when the slider starts.
     func prepare() {
         gesture += 1
         arrowSteps = StepCounter()
@@ -86,7 +86,7 @@ final class VideoSeek {
         NowPlaying.seek(to: seconds) { [weak self] in self?.sending = false }
     }
 
-    /// Ultimo invio del gesto, poi controlla che il video si sia davvero spostato.
+    /// Last seek of the gesture, then checks that the video really moved.
     private func sendFinal(_ target: Double) {
         let current = gesture
         NowPlaying.seek(to: target) { [weak self] in
@@ -107,7 +107,7 @@ final class VideoSeek {
         for _ in 0..<abs(steps) {
             for down in [true, false] {
                 let event = CGEvent(keyboardEventSource: nil, virtualKey: steps > 0 ? 124 : 123, keyDown: down)
-                // ⌘ è premuto: senza azzerare i modificatori ⌘← cambierebbe pagina nel browser.
+                // ⌘ is held: without clearing the modifiers, ⌘← would change page in the browser.
                 event?.flags = []
                 event?.setIntegerValueField(.eventSourceUserData, value: ownEventMark)
                 event?.post(tap: .cghidEventTap)

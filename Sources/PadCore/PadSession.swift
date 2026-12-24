@@ -1,10 +1,10 @@
 public enum Slider: Equatable { case volume, brightness, video }
 
 public enum PadEvent: Equatable {
-    /// Dito appoggiato su un bordo, cursore non ancora partito.
+    /// A finger landed on an edge; the slider hasn't started yet.
     case landed(Zone)
     case began(Slider)
-    /// Spostamento dall'ultimo evento, in frazione del trackpad.
+    /// Movement since the last event, as a fraction of the trackpad.
     case moved(Slider, Double)
     case ended(Slider)
 }
@@ -12,7 +12,7 @@ public enum PadEvent: Equatable {
 public struct PadSession {
     private enum Finger {
         case up
-        /// Appoggiato, ma da ignorare finché tutte le dita non si alzano.
+        /// Down, but ignored until all fingers have lifted.
         case ignored
         case waiting(Zone, start: Point)
         case sliding(Slider, last: Point)
@@ -32,7 +32,7 @@ public struct PadSession {
 
     public mutating func commandUp() -> PadEvent? { disarm() }
 
-    /// Un altro tasto con ⌘ premuto è una scorciatoia: fermi fino al rilascio del ⌘.
+    /// Another key with ⌘ held is a shortcut: stay inactive until ⌘ is released.
     public mutating func otherKeyDown() -> PadEvent? { disarm() }
 
     public mutating func touch(count: Int, at p: Point) -> PadEvent? {
@@ -75,7 +75,7 @@ public struct PadSession {
         return slider.map { .ended($0) }
     }
 
-    /// Il cursore da attivare, o nil se il dito non si è ancora mosso abbastanza.
+    /// The slider to activate, or nil if the finger hasn't moved enough yet.
     private static func slider(for zone: Zone, dx: Double, dy: Double) -> Slider? {
         let horizontal = abs(dx) >= Tuning.activationDistance
         let vertical = abs(dy) >= Tuning.activationDistance

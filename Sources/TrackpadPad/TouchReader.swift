@@ -3,13 +3,13 @@ import PadCore
 
 private typealias FrameCallback = @convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?, Int32, Double, Int32) -> Int32
 
-/// Il callback C non può catturare contesto, quindi passa da qui. Usato solo sul thread principale.
+/// The C callback can't capture context, so it goes through here. Main thread only.
 private var onTouch: ((Int, Point) -> Void)?
 
 private let frameCallback: FrameCallback = { _, data, count, _, _ in
     var point = Point(x: 0, y: 0)
     if count > 0, let data {
-        // Solo il primo dito: la dimensione di ogni elemento non è verificata.
+        // First finger only: the size of each element isn't verified.
         point.x = Double(data.load(fromByteOffset: 32, as: Float.self))
         point.y = Double(data.load(fromByteOffset: 36, as: Float.self))
     }
@@ -17,7 +17,7 @@ private let frameCallback: FrameCallback = { _, data, count, _, _ in
     return 0
 }
 
-/// Legge le dita dal trackpad con il framework privato MultitouchSupport.
+/// Reads fingers from the trackpad with the private MultitouchSupport framework.
 final class TouchReader {
     private typealias Create = @convention(c) () -> UnsafeMutableRawPointer?
     private typealias Register = @convention(c) (UnsafeMutableRawPointer, FrameCallback) -> Void

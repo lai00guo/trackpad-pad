@@ -1,13 +1,13 @@
 import CoreGraphics
 
-/// Luminosità dello schermo integrato, con il framework privato DisplayServices.
+/// Brightness of the built-in display, with the private DisplayServices framework.
 final class Brightness {
     private typealias Get = @convention(c) (UInt32, UnsafeMutablePointer<Float>) -> Int32
     private typealias Set = @convention(c) (UInt32, Float) -> Int32
 
     private let framework = PrivateFramework("DisplayServices")
 
-    /// nil se lo schermo integrato è spento o la luminosità non è regolabile.
+    /// nil if the built-in display is off or its brightness can't be adjusted.
     func read() -> Double? {
         guard let display = builtInDisplay(),
               let get = framework.symbol("DisplayServicesGetBrightness", as: Get.self) else { return nil }

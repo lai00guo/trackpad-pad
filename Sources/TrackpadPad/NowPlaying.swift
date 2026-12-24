@@ -1,14 +1,14 @@
 import Foundation
 import PadCore
 
-/// MediaRemote risponde solo a `osascript`, non all'app, quindi si passa da lì.
+/// MediaRemote only answers `osascript`, not the app, so we go through that.
 enum NowPlaying {
     struct State {
         let position: Double
         let duration: Double
     }
 
-    /// `done` arriva sul thread principale; nil se non c'è un video con una durata nota.
+    /// `done` is called on the main thread; nil if there is no video with a known duration.
     static func read(_ done: @escaping (State?) -> Void) {
         run(readScript, []) { output in
             let fields = output.split(separator: " ").map { Double($0) }
@@ -49,7 +49,7 @@ enum NowPlaying {
     $.NSBundle.bundleWithPath('/System/Library/PrivateFrameworks/MediaRemote.framework/').load;
     """
 
-    /// Stampa: durata, posizione, velocità, istante della posizione (secondi dal 1970).
+    /// Prints: duration, position, rate, time of the position (seconds since 1970).
     private static let readScript = loadMediaRemote + """
     function run() {
       const item = $.NSClassFromString('MRNowPlayingRequest').localNowPlayingItem;
@@ -63,7 +63,7 @@ enum NowPlaying {
     }
     """
 
-    /// L'attesa finale lascia partire il messaggio prima che il processo si chiuda.
+    /// The final delay lets the message go out before the process exits.
     private static let seekScript = loadMediaRemote + """
     ObjC.bindFunction('MRMediaRemoteSetElapsedTime', ['void', ['double']]);
     function run(argv) { $.MRMediaRemoteSetElapsedTime(Number(argv[0])); delay(0.1); }

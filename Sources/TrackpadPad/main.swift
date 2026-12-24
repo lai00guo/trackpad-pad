@@ -13,12 +13,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         self.handle(self.session.touch(count: count, at: point))
     }
 
-    /// Valore corrente di volume o luminosità durante il gesto; nil se non regolabile.
+    /// Current volume or brightness during the gesture; nil if not adjustable.
     private var level: Double?
     private var haptics = StepCounter()
 
     private var statusItem: NSStatusItem!
-    private let toggleItem = NSMenuItem(title: "Attivo", action: #selector(toggle), keyEquivalent: "")
+    private let toggleItem = NSMenuItem(title: "Enabled", action: #selector(toggle), keyEquivalent: "")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -26,7 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         toggleItem.target = self
         menu.addItem(toggleItem)
-        menu.addItem(NSMenuItem(title: "Esci", action: #selector(NSApplication.terminate), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate), keyEquivalent: ""))
         statusItem.menu = menu
 
         keys.onCommandDown = { [weak self] in self?.session.commandDown() }
@@ -53,7 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             touches.start()
             toggleItem.state = .on
         } else {
-            hud.show(symbol: "lock.fill", text: "Manca il permesso")
+            hud.show(symbol: "lock.fill", text: "Permission missing")
         }
     }
 
@@ -105,7 +105,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func showLevel(_ slider: Slider) {
         hud.show(symbol: slider == .volume ? "speaker.wave.2.fill" : "sun.max.fill",
-                 text: level.map { "\(Int(($0 * 100).rounded()))%" } ?? "Non regolabile")
+                 text: level.map { "\(Int(($0 * 100).rounded()))%" } ?? "Not adjustable")
     }
 }
 

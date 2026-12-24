@@ -1,6 +1,6 @@
 #!/bin/bash
-# Compila, crea e firma TrackpadPad.app nella cartella del progetto.
-# Con un certificato locale: SIGN_ID="Nome certificato" scripts/make-app.sh
+# Builds, creates and signs TrackpadPad.app in the project folder.
+# With a local certificate: SIGN_ID="Certificate name" scripts/make-app.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -25,4 +25,4 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 </plist>
 PLIST
 codesign --force -s "${SIGN_ID:--}" "$APP"
-echo "Creata $PWD/$APP"
+echo "Created $PWD/$APP"

@@ -1,6 +1,6 @@
 import AppKit
 
-/// Indicatore in basso al centro. Non prende mai il focus e lascia passare i clic.
+/// Indicator at the bottom center. Never takes focus and lets clicks through.
 final class HUD {
     private let panel: NSPanel
     private let icon = NSImageView()

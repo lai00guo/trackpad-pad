@@ -9,7 +9,7 @@ private func armed() -> PadSession {
     return s
 }
 
-/// Sessione con il cursore del volume già attivo, dito a (0.95, 0.55).
+/// A session with the volume slider already active, finger at (0.95, 0.55).
 private func volumeActive() -> PadSession {
     var s = armed()
     _ = s.touch(count: 1, at: p(0.95, 0.50))
@@ -43,7 +43,7 @@ private func volumeActive() -> PadSession {
 @Test func activationDoesNotJump() {
     var s = volumeActive()
     guard case .moved(.volume, let d)? = s.touch(count: 1, at: p(0.95, 0.60)) else {
-        Issue.record("atteso moved"); return
+        Issue.record("expected moved"); return
     }
     #expect(abs(d - 0.05) < 1e-9)
 }
@@ -53,7 +53,7 @@ private func volumeActive() -> PadSession {
     _ = s.touch(count: 1, at: p(0.05, 0.50))
     #expect(s.touch(count: 1, at: p(0.05, 0.45)) == .began(.brightness))
     guard case .moved(.brightness, let d)? = s.touch(count: 1, at: p(0.05, 0.40)) else {
-        Issue.record("atteso moved"); return
+        Issue.record("expected moved"); return
     }
     #expect(abs(d + 0.05) < 1e-9)
 }
@@ -64,18 +64,18 @@ private func volumeActive() -> PadSession {
     #expect(s.touch(count: 1, at: p(0.90, 0.50)) == nil)
 }
 
-// Regola 1
+// Rule 1
 @Test func rule1_zoneStaysTheSameUntilLift() {
     var s = volumeActive()
     guard case .moved(.volume, _)? = s.touch(count: 1, at: p(0.50, 0.70)) else {
-        Issue.record("atteso ancora il volume"); return
+        Issue.record("expected volume to continue"); return
     }
     #expect(s.touch(count: 0, at: p(0, 0)) == .ended(.volume))
     #expect(s.activeSlider == nil)
     #expect(s.touch(count: 1, at: p(0.05, 0.50)) == .landed(.left))
 }
 
-// Regola 2
+// Rule 2
 @Test(arguments: [
     (0.05, 0.10, 0.12, 0.11, Slider.video), (0.05, 0.05, 0.06, 0.12, .brightness),
     (0.95, 0.10, 0.88, 0.11, .video), (0.95, 0.05, 0.94, 0.12, .volume),
@@ -86,7 +86,7 @@ func rule2_firstDirectionDecidesInCorners(x0: Double, y0: Double, x1: Double, y1
     #expect(s.touch(count: 1, at: p(x1, y1)) == .began(expected))
 }
 
-// Regola 3
+// Rule 3
 @Test func rule3_startingFromCenterDoesNothingUntilLift() {
     var s = armed()
     #expect(s.touch(count: 1, at: p(0.50, 0.50)) == nil)
@@ -96,7 +96,7 @@ func rule2_firstDirectionDecidesInCorners(x0: Double, y0: Double, x1: Double, y1
     #expect(s.touch(count: 1, at: p(0.95, 0.50)) == .landed(.right))
 }
 
-// Regola 4
+// Rule 4
 @Test func rule4_secondFingerCancelsUntilAllLifted() {
     var s = volumeActive()
     #expect(s.touch(count: 2, at: p(0.95, 0.60)) == .ended(.volume))
@@ -112,7 +112,7 @@ func rule2_firstDirectionDecidesInCorners(x0: Double, y0: Double, x1: Double, y1
     #expect(s.touch(count: 1, at: p(0.95, 0.80)) == nil)
 }
 
-// Regola 5
+// Rule 5
 @Test func rule5_otherKeyDisablesUntilCommandIsReleased() {
     var s = volumeActive()
     #expect(s.otherKeyDown() == .ended(.volume))
@@ -124,7 +124,7 @@ func rule2_firstDirectionDecidesInCorners(x0: Double, y0: Double, x1: Double, y1
     #expect(s.touch(count: 1, at: p(0.95, 0.50)) == .landed(.right))
 }
 
-// Regola 6
+// Rule 6
 @Test func rule6_releasingCommandStopsImmediately() {
     var s = volumeActive()
     #expect(s.commandUp() == .ended(.volume))

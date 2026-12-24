@@ -1,43 +1,43 @@
 # Trackpad Pad
 
-Tieni premuto il **⌘ destro** e i bordi del trackpad del Mac diventano tre cursori. Lo rilasci e il trackpad torna normale.
+Hold the **right ⌘** key and the edges of your Mac's trackpad become three sliders. Let go and the trackpad is back to normal.
 
 ```
-┌───────────────────────────┐
-│ ☀                       🔊 │
-│ su/giù    normale    su/giù│
-│ ☀                       🔊 │
-│      ◀◀  ── video ──  ▶▶   │
-└───────────────────────────┘
+┌─────────────────────────────┐
+│ ☀                         🔊 │
+│ up/down    normal    up/down │
+│ ☀                         🔊 │
+│       ◀◀  ── video ──  ▶▶    │
+└─────────────────────────────┘
 ```
 
-- **Bordo destro, su e giù:** volume
-- **Bordo sinistro, su e giù:** luminosità dello schermo del Mac
-- **Bordo basso, a destra e a sinistra:** avanti e indietro nel video
+- **Right edge, up and down:** volume
+- **Left edge, up and down:** brightness of the Mac's own display
+- **Bottom edge, left and right:** back and forward in the video
 
-Si usa con un dito solo. Prima premi ⌘, poi appoggi il dito.
+Use one finger. Press ⌘ first, then put your finger down.
 
-## Prima di installarla
+## Before you install it
 
-**È una prima versione, fatta per uso personale.** La logica dei gesti ha i suoi test, ma l'uso vero è ancora in prova: qualcosa può non funzionare.
+**This is an early version, made for personal use.** The gesture logic has its own tests, but real-world use is still being tried out, so some things may not work.
 
-**Chiede un permesso molto ampio.** Le serve per sentire il ⌘ destro e fermare il puntatore mentre usi un cursore. macOS però non dà permessi più piccoli per farlo: ti avviserà che l'app può leggere tutto quello che scrivi e controllare tutto il Mac. L'app non salva nulla e non usa la rete. Il codice è tutto qui, quindi puoi controllare prima di fidarti. Se il Mac è dell'azienda, chiedi prima all'IT.
+**It asks for a very broad permission.** It needs it to notice the right ⌘ key and to hold the pointer still while you use a slider. macOS doesn't offer a smaller permission for this, so it will warn you that the app can read everything you type and control your whole Mac. The app doesn't save anything and doesn't use the network. All the code is here, so you can check it before you trust it. If your Mac belongs to your company, ask IT first.
 
-**Può smettere di funzionare con un aggiornamento di macOS**, perché usa parti del sistema che Apple non documenta.
+**A macOS update can break it**, because it uses parts of the system that Apple doesn't document.
 
-L'ho compilata solo su un Mac con Apple Silicon e macOS 27.3. Su altre versioni non è provata.
+I have only built it on an Apple Silicon Mac with macOS 27.3. Other versions are untested.
 
-## Installazione
+## Install
 
-Non c'è un'app già pronta da scaricare: si compila sul proprio Mac, dal Terminale.
+There is no ready-made app to download: you build it on your own Mac, from Terminal.
 
-1. Installa gli strumenti di Apple, se non li hai già:
+1. Install Apple's command line tools, if you don't have them yet:
 
    ```
    xcode-select --install
    ```
 
-2. Scarica e compila (ci vuole un minuto o due):
+2. Download and build (it takes a minute or two):
 
    ```
    git clone https://github.com/lai00guo/trackpad-pad.git
@@ -46,21 +46,21 @@ Non c'è un'app già pronta da scaricare: si compila sul proprio Mac, dal Termin
    open TrackpadPad.app
    ```
 
-3. Dai il permesso in **Impostazioni di Sistema → Privacy e sicurezza → Ignora protezioni di sistema e app** (fino a macOS 26 si chiama **Accessibilità**). Se l'app non è nell'elenco, aggiungila con `+`.
+3. Give it the permission in **System Settings → Privacy & Security → System & App Protection Override** (called **Accessibility** up to macOS 26). If the app isn't in the list, add it with `+`.
 
-4. Clicca l'icona con i cursori nella barra dei menu e scegli **Attivo**. Se compare "Manca il permesso", esci dall'app e riaprila.
+4. Click the sliders icon in the menu bar and choose **Enabled**. If you see "Permission missing", quit the app and open it again.
 
-Se la ricompili, macOS può chiederti di nuovo il permesso.
+If you rebuild it, macOS may ask for the permission again.
 
-## Spegnerla o toglierla
+## Turn it off or remove it
 
-Dall'icona nella barra dei menu puoi disattivarla o uscire. Per toglierla del tutto, elimina la cartella e rimuovi l'app dalla stessa pagina dei permessi.
+You can disable it or quit from the menu bar icon. To remove it completely, delete the folder and remove the app from the same permissions page.
 
-## Per chi vuole metterci le mani
+## If you want to change it
 
-- `Sources/PadCore`: la logica dei gesti. I valori da regolare, come la larghezza dei bordi, sono in `Zones.swift`.
-- `Sources/TrackpadPad`: la parte che parla con macOS.
-- `swift test` fa girare i test.
-- [ISTRUZIONI.md](ISTRUZIONI.md) è il documento di progetto da cui è nata l'app.
+- `Sources/PadCore`: the gesture logic. The values to tune, such as the width of the edges, are in `Zones.swift`.
+- `Sources/TrackpadPad`: the part that talks to macOS.
+- `swift test` runs the tests.
+- [SPEC.md](SPEC.md) is the project document the app was built from.
 
-L'idea viene da ZincWolf Trackpad. Il codice è scritto da zero.
+The idea comes from ZincWolf Trackpad. The code is written from scratch.

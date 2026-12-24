@@ -1,7 +1,7 @@
 import Testing
 import PadCore
 
-// Regola 7
+// Rule 7
 @Test func rule7_levelStaysBetweenZeroAndOne() {
     #expect(abs(SliderMath.level(0.5, movedBy: 0.25) - 0.75) < 1e-9)
     #expect(SliderMath.level(0.9, movedBy: 0.5) == 1)

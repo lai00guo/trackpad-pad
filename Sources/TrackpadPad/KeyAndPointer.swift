@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-/// Ascolta il ⌘ destro e gli altri tasti; ferma puntatore e clic quando `isSliding` è vero.
+/// Listens for the right ⌘ and other keys; blocks pointer and clicks while `isSliding` is true.
 final class KeyAndPointer {
     var onCommandDown: () -> Void = {}
     var onCommandUp: () -> Void = {}
@@ -9,15 +9,15 @@ final class KeyAndPointer {
     var isSliding: () -> Bool = { false }
 
     private static let rightCommandKey: Int64 = 54
-    /// NX_DEVICERCMDKEYMASK: distingue il ⌘ destro anche se il sinistro è premuto.
+    /// NX_DEVICERCMDKEYMASK: tells the right ⌘ apart even if the left one is held.
     private static let rightCommandFlag: UInt64 = 0x10
 
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
-    /// Pulsanti di cui è stato scartato il "premuto": va scartato anche il "rilasciato".
+    /// Buttons whose "down" was dropped: their "up" must be dropped too.
     private var droppedButtons = Set<Int64>()
 
-    /// false se manca il permesso di controllare il Mac.
+    /// false if the permission to control the Mac is missing.
     func start() -> Bool {
         let types: [CGEventType] = [
             .flagsChanged, .keyDown, .mouseMoved,
@@ -52,11 +52,11 @@ final class KeyAndPointer {
         onCommandUp()
     }
 
-    /// false per scartare l'evento.
+    /// false to drop the event.
     private func passes(_ type: CGEventType, _ event: CGEvent) -> Bool {
         switch type {
         case .tapDisabledByTimeout, .tapDisabledByUserInput:
-            // Nel frattempo il rilascio del ⌘ può essere andato perso.
+            // The release of ⌘ may have been missed in the meantime.
             onCommandUp()
             if let tap { CGEvent.tapEnable(tap: tap, enable: true) }
             return true

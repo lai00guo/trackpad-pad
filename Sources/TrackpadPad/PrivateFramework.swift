@@ -1,6 +1,6 @@
 import Foundation
 
-/// Un framework privato di Apple: se manca il framework o un simbolo, `symbol` torna nil.
+/// A private Apple framework: `symbol` returns nil if the framework or the symbol is missing.
 struct PrivateFramework {
     private let handle: UnsafeMutableRawPointer?
 

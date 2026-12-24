@@ -1,4 +1,4 @@
-/// Tutti i valori da tarare a mano stanno qui.
+/// All the values to tune by hand are here.
 public enum Tuning {
     public static let leftEdge = 0.12
     public static let rightEdge = 0.88

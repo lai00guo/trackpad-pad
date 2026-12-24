@@ -1,9 +1,9 @@
 import AudioToolbox
 import CoreAudio
 
-/// Volume dell'uscita audio predefinita.
+/// Volume of the default audio output.
 final class Volume {
-    /// nil se l'uscita non permette di regolare il volume (capita con HDMI).
+    /// nil if the output doesn't allow volume control (this happens with HDMI).
     func read() -> Double? {
         guard let device = outputDevice() else { return nil }
         var address = Self.volumeAddress
